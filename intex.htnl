@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<body style="font-family:sans-serif;text-align:center;margin-top:50px">
+  <h2 id="out">Please wait...</h2>
+  <script>
+    const API_KEY = "YOUR_API_KEY"; // Get from https://openweathermap.org
+    async function askCity(){
+      let city = prompt("Enter your city name:");
+      if(!city) return document.getElementById("out").textContent = "No city entered.";
+      let res = await fetch(https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${API_KEY});
+      let data = await res.json();
+      if(data.cod !== 200){
+        document.getElementById("out").textContent = "City not found.";
+      } else {
+        document.getElementById("out").textContent =
+          ${data.name}: ${Math.round(data.main.temp)}°C;
+      }
+    }
+    askCity();
+  </script>
+</body>
+</html>
