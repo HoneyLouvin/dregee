@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Weather Degree</title>
+  <style>
+    body{font-family:Arial,sans-serif;background:#eef;display:flex;align-items:center;justify-content:center;height:100vh;margin:0}
+    .card{background:#fff;padding:20px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.1);text-align:center}
+    .temp{font-size:32px;font-weight:bold;color:#0077cc;margin-top:10px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2 id="cityName">Loading...</h2>
+    <div class="temp" id="temperature">--°C</div>
+  </div>
+
+  <script>
+    const API_KEY = "YOUR_API_KEY"; // from openweathermap.org
+    async function askCity(){
+      let city = prompt("Enter your city name:");
+      if(!city) return document.getElementById("cityName").textContent = "No city entered.";
+      let res = await fetch(https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${API_KEY});
+      let data = await res.json();
+      if(data.cod !== 200){
+        document.getElementById("cityName").textContent = "City not found";
+        document.getElementById("temperature").textContent = "--°C";
+      } else {
+        document.getElementById("cityName").textContent = data.name;
+        document.getElementById("temperature").textContent = ${Math.round(data.main.temp)}°C;
+      }
+    }
+    askCity();
+  </script>
+</body>
+</html>
